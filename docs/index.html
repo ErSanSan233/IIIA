@@ -23,6 +23,10 @@
     --dur:.22s; --ease:cubic-bezier(.4,0,.2,1);
     --reveal:cubic-bezier(.2,.7,.2,1);
 
+    /* 首屏底部留白：CTA 到下一屏灰底之间那段白，全站各宽度共用同一个值。
+       窄屏别再覆写成 0，否则链接会直接贴着灰底，白底一点呼吸都没有 */
+    --hero-gap:140px;
+
     /* ↓ 以下为贴纸模块专用（与 docs/sticker.html 保持同名同值，改一处要改两处） */
     --fs-title:50px;              /* 标题字号；缺口里的代码跟它同字号 */
     --ls-title:2px;               /* 标题字距 */
@@ -101,7 +105,7 @@
   /* 不让被包住的短语在中间断行（中文默认任意字间都能断，「数字 / 越大」断开会散） */
   .nb{ white-space:nowrap; }
 
-  .hero{ padding:64px 0 100px; text-align:center; }
+  .hero{ padding:64px 0 var(--hero-gap); text-align:center; }
   .hero h1{
     font-size:clamp(38px, 7.2vw, 68px); line-height:1.06; letter-spacing:-.025em;
     max-width:14em; margin:0 auto;
@@ -877,7 +881,7 @@
 
   @media (max-width:760px){
     .sec{ padding:76px 0; }
-    .hero{ padding:60px 0 0; }
+    .hero{ padding-top:60px; }       /* 只覆写顶部；底部沿用 --hero-gap，与桌面一致 */
     .hero h1{ letter-spacing:-.02em; }
     .cta{ gap:18px; }
     .hshow{ --slot-w:min(300px, 74vw); margin:0 auto 28px; }
